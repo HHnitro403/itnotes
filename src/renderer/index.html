@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Notes Documentation Generator</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>IT Notes Documentation Generator</h1>
+      <p class="subtitle">Transform your IT notes into professional documentation</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Input Section -->
+      <section class="input-section">
+        <div class="section-header">
+          <h2>Input</h2>
+          <div class="button-group">
+            <button id="loadFileBtn" class="btn btn-secondary">
+              Load File
+            </button>
+            <select id="inputFormatSelect" class="select">
+              <option value="markdown">Markdown</option>
+              <option value="plaintext">Plain Text</option>
+              <option value="code_comments">Code Comments</option>
+            </select>
+          </div>
+        </div>
+        <textarea
+          id="inputText"
+          class="input-textarea"
+          placeholder="Paste your IT notes, code snippets, or documentation here...
+
+You can also load a file using the 'Load File' button above.
+
+Example Markdown:
+# Network Troubleshooting Guide
+
+## Problem: Cannot ping gateway
+
+### Symptoms
+- Network connectivity lost
+- Cannot reach gateway
+
+### Solution
+1. Check physical connection
+2. Verify IP configuration
+3. Check firewall rules
+
+\`\`\`bash
+# Check IP configuration
+ip addr show
+
+# Ping gateway
+ping 192.168.1.1
+\`\`\`"
+        ></textarea>
+      </section>
+
+      <!-- Options Section -->
+      <section class="options-section">
+        <div class="section-header">
+          <h2>Options</h2>
+        </div>
+
+        <div class="options-grid">
+          <!-- Template Selection -->
+          <div class="option-group">
+            <label for="templateSelect">Template</label>
+            <select id="templateSelect" class="select">
+              <option value="knowledge_base">Knowledge Base</option>
+              <option value="runbook">Runbook</option>
+              <option value="troubleshooting_guide">Troubleshooting Guide</option>
+              <option value="setup_guide">Setup Guide</option>
+              <option value="incident_report">Incident Report</option>
+            </select>
+          </div>
+
+          <!-- Output Format -->
+          <div class="option-group">
+            <label for="outputFormatSelect">Output Format</label>
+            <select id="outputFormatSelect" class="select">
+              <option value="pdf">PDF</option>
+              <option value="html">HTML</option>
+              <option value="markdown">Markdown</option>
+            </select>
+          </div>
+
+          <!-- Theme -->
+          <div class="option-group">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect" class="select">
+              <option value="professional">Professional</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+
+          <!-- Options Checkboxes -->
+          <div class="option-group checkbox-group">
+            <label>
+              <input type="checkbox" id="tocCheckbox" checked> Include Table of Contents
+            </label>
+            <label>
+              <input type="checkbox" id="pageNumbersCheckbox" checked> Include Page Numbers
+            </label>
+            <label>
+              <input type="checkbox" id="syntaxHighlightCheckbox" checked> Syntax Highlighting
+            </label>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button id="parseBtn" class="btn btn-primary">
+            Parse Document
+          </button>
+          <button id="generateBtn" class="btn btn-success" disabled>
+            Generate Document
+          </button>
+        </div>
+      </section>
+
+      <!-- Status Section -->
+      <section class="status-section">
+        <div id="statusMessage" class="status-message"></div>
+        <div id="progressBar" class="progress-bar" style="display: none;">
+          <div class="progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Preview Section -->
+      <section class="preview-section" style="display: none;">
+        <div class="section-header">
+          <h2>Document Preview</h2>
+          <button id="closePreviewBtn" class="btn btn-secondary">Close</button>
+        </div>
+        <div id="previewContent" class="preview-content"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>IT Notes Documentation Generator v1.0.0</p>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
